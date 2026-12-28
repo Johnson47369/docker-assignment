@@ -1,0 +1,32 @@
+version: "2"
+
+services:
+  web:
+    build: .
+    image: johnson47369/love-calculator:latest
+    container_name: love-web
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    networks:
+      - love-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: love-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - love-data:/data
+    networks:
+      - love-net
+
+volumes:
+  love-data:
+
+networks:
+  love-net:
+    driver: bridge
+
